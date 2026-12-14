@@ -18,7 +18,6 @@
           {{ ch === '全部' ? '🌐 全部' : `${channelEmoji(ch)} ${ch}` }}
         </el-check-tag>
       </div>
-      <el-button type="primary" size="small" @click="openNew">＋ 记一个机会</el-button>
     </div>
 
     <p class="kanban-summary" v-if="appStore.applications.length">
@@ -449,7 +448,21 @@ async function deleteApp(id) {
 @media (max-width: 768px) {
   .kanban-board { display: none; }
   .kanban-mobile-tabs { display: block; }
-  .kanban-mobile-list { display: block; }
-  .kanban-toolbar { gap: 8px; }
+  .kanban-mobile-list { display: block; overflow-x: hidden; }
+  .kanban-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    overflow-x: hidden;
+  }
+  .kanban-toolbar .el-input { max-width: 100% !important; }
+  .kanban-filters {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .kanban-filters .el-check-tag { flex-shrink: 0; }
+  .kanban-card { word-break: break-all; }
 }
 </style>

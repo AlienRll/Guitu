@@ -69,7 +69,7 @@
             {{ isDark ? '☀️' : '🌙' }}
           </button>
           <el-button type="primary" size="small" @click="showDrawer = true">
-            ＋ 记一个机会
+            {{ fabLabel }}
           </el-button>
         </div>
       </header>
@@ -153,6 +153,15 @@ const pageMeta = {
 
 const currentPageTitle = computed(() => pageMeta[route.path]?.title || '归途')
 const currentPageSubtitle = computed(() => pageMeta[route.path]?.subtitle || '')
+
+const fabLabels = {
+  '/': '＋ 记一笔进展',
+  '/kanban': '＋ 记一个机会',
+  '/interview': '＋ 记一场面试',
+  '/offer': '＋ 添加 Offer',
+  '/settings': '＋ 记一个机会'
+}
+const fabLabel = computed(() => fabLabels[route.path] || '＋ 记一个机会')
 
 const progressWidth = computed(() => {
   const next = [3, 7, 14, 30].find(n => motivation.streak < n) || 30
@@ -373,7 +382,7 @@ watch(
 
 @media (max-width: 768px) {
   .sidebar { display: none; }
-  .main-content { margin-left: 0; }
+  .main-content { margin-left: 0; overflow-x: hidden; }
   .mobile-tabbar { display: block; }
   .topbar { padding: 12px 16px; }
   .today-chip { display: none; }

@@ -53,11 +53,18 @@ const router = createRouter({
   routes
 })
 
+let authInitialized = false
+
 router.beforeEach(async (to, from, next) => {
   const authStore = useAuthStore()
 
+  // 首次进入时等待 auth 初始化完成，避免 session 还没恢复就被跳转到登录页
+  if (!authInitialized) {
+    await authStore.init()
+    authInitialized = true
+  }
+
   if (to.meta.requiresAuth && !authStore.isLoggedIn) {
-    // 未登录，跳转到登录页（或访客模式直接进入）
     if (authStore.isGuest) {
       next()
     } else {

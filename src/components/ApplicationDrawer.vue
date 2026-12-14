@@ -3,7 +3,7 @@
     :model-value="modelValue"
     @update:model-value="$emit('update:modelValue', $event)"
     :title="isEdit ? '✏️ 补充这条记录' : '🌱 记录一个新机会'"
-    size="400px"
+    :size="isMobile ? '100%' : '400px'"
     direction="rtl"
   >
     <div class="drawer-hint">
@@ -114,6 +114,11 @@ const appStore = useApplicationStore()
 const motivation = useMotivationStore()
 const formRef = ref(null)
 const showOptional = ref(false)
+const isMobile = ref(window.innerWidth <= 768)
+
+window.addEventListener('resize', () => {
+  isMobile.value = window.innerWidth <= 768
+})
 
 const isEdit = computed(() => !!props.editing?.id)
 

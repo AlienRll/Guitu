@@ -161,7 +161,7 @@ async function handleLogout() {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
-  align-items: start;
+  align-items: stretch;
 }
 .settings-wrap > .about-line {
   grid-column: 1 / -1;

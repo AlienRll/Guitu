@@ -1,13 +1,10 @@
 <template>
   <div class="page-container" style="animation: fadeIn 0.25s ease">
-    <div class="interview-toolbar">
-      <p class="toolbar-line">
-        {{ interviewStore.interviews.length
-          ? `已经记录 ${interviewStore.interviews.length} 场面试。每一场都让你更会面试。`
-          : '把面试记下来，就不用一直放在脑子里惦记着。' }}
-      </p>
-      <el-button type="primary" size="small" @click="openCreate">＋ 记一场面试</el-button>
-    </div>
+    <p class="toolbar-line" style="margin-bottom: 16px;">
+      {{ interviewStore.interviews.length
+        ? `已经记录 ${interviewStore.interviews.length} 场面试。每一场都让你更会面试。`
+        : '把面试记下来，就不用一直放在脑子里惦记着。' }}
+    </p>
 
     <!-- 完全没有面试 -->
     <div v-if="interviewStore.interviews.length === 0" class="card empty-state">
@@ -470,7 +467,6 @@ async function copyText(text, event) {
 </script>
 
 <style scoped>
-.interview-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
 .toolbar-line { font-size: 12.5px; color: var(--text-secondary); }
 
 .interview-layout { display: grid; grid-template-columns: 330px 1fr; gap: 18px; align-items: start; }
